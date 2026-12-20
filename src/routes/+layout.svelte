@@ -7,7 +7,7 @@
 
 <NavBar slugList={data.slugList} />
 <div class="container mx-auto max-w-5xl">
-	<div class="my-4 mx-4">
+	<div class="mx-4 my-4">
 		{@render children()}
 	</div>
 </div>

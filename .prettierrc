@@ -3,7 +3,12 @@
 	"singleQuote": true,
 	"trailingComma": "none",
 	"printWidth": 80,
-	"plugins": ["prettier-plugin-svelte", "@mdsvex/prettier-plugin"],
+	"plugins": [
+		"prettier-plugin-svelte",
+		"@mdsvex/prettier-plugin",
+		"prettier-plugin-tailwindcss"
+	],
+	"tailwindStylesheet": "./src/app.css",
 	"overrides": [
 		{
 			"files": "*.svelte",

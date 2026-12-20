@@ -11,6 +11,6 @@
 	/>
 </svelte:head>
 
-<article class="prose mx-auto">
+<article class="mx-auto prose">
 	<HomeMarkdown />
 </article>

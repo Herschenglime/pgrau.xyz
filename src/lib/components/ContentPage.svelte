@@ -20,7 +20,7 @@
 <h1 class="my-4 text-4xl font-bold">{data.metadata.title}</h1>
 <hr class="my-4 border" />
 <article
-	class="prose prose-img:my-0 prose-img:rounded-lg prose-img:mx-auto prose-img:shadow-lg"
+	class="prose prose-img:mx-auto prose-img:my-0 prose-img:rounded-lg prose-img:shadow-lg"
 >
 	<data.component></data.component>
 </article>
