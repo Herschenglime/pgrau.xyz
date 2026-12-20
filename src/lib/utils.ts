@@ -1,4 +1,4 @@
-import type { ContentModules, TimelinePage } from '$lib/types';
+import type { ContentModules, TimelinePage } from '#lib/types.ts';
 import { error } from '@sveltejs/kit';
 
 /**

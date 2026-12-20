@@ -1,5 +1,5 @@
-import type { ContentModules } from '$lib/types';
-import { pathToSlug } from '$lib/utils';
+import type { ContentModules } from '#lib/types.ts';
+import { pathToSlug } from '#lib/utils.ts';
 import type { LayoutLoad } from './$types';
 
 export const prerender = 'auto';

@@ -1,13 +1,14 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import type { TimelinePage } from '$lib/types';
+	import type { Path } from '$app/types';
+	import type { TimelinePage } from '#lib/types.ts';
 
 	interface Props {
 		pages: TimelinePage[];
 		basePath?: string;
 	}
 
-	let { pages = [], basePath = '/projects' }: Props = $props();
+	let { pages = [], basePath = 'projects' }: Props = $props();
 </script>
 
 <ul class="timeline timeline-vertical">
@@ -25,7 +26,7 @@
 			</div>
 			<div class="timeline-end w-full pl-6 md:pl-10 mb-10 md:mb-12">
 				<a
-					href={resolve(`${basePath}/${item.slug}` as `/${string}`)}
+					href={resolve(`${basePath}/${item.slug}` as Path)}
 					class="block w-full max-w-3xl transition-transform duration-200 hover:-translate-y-0.5"
 				>
 					<div class="card bg-base-200 shadow-sm hover:shadow-md">

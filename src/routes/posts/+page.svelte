@@ -1,11 +1,11 @@
 <script lang="ts">
 	import PageMarkdown, { metadata } from './posts.md';
-	import type { ContentMetadata } from '$lib/types';
+	import type { ContentMetadata } from '#lib/types.ts';
 	const contentMetadata = metadata as ContentMetadata;
 </script>
 
-<svelte:head
-	><title>{contentMetadata.title}</title><meta
+<svelte:head>
+	<title>{contentMetadata.title}</title><meta
 		name="description"
 		content={contentMetadata.description}
 	/>

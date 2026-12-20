@@ -1,6 +1,7 @@
 <script lang="ts">
-	import '$lib/content-styles.css';
-	import type { PageContentData } from '$lib/types';
+	import 'katex/dist/katex.min.css';
+	import '#lib/content-styles.css';
+	import type { PageContentData } from '#lib/types.ts';
 
 	interface Props {
 		data: PageContentData;
@@ -9,14 +10,10 @@
 	let { data }: Props = $props();
 </script>
 
-<svelte:head
-	><title>{data.metadata.title}</title><meta
+<svelte:head>
+	<title>{data.metadata.title}</title><meta
 		name="description"
 		content={data.metadata.description}
-	/>
-	<link
-		href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
-		rel="stylesheet"
 	/>
 </svelte:head>
 

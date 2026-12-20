@@ -1,5 +1,5 @@
-import type { ContentModules } from '$lib/types';
-import { loadContent, getEntries } from '$lib/utils';
+import type { ContentModules } from '#lib/types.ts';
+import { loadContent, getEntries } from '#lib/utils.ts';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const prerender = 'auto';

@@ -1,5 +1,5 @@
-import type { ContentModules } from '$lib/types';
-import { getTimelinePages } from '$lib/utils';
+import type { ContentModules } from '#lib/types.ts';
+import { getTimelinePages } from '#lib/utils.ts';
 import type { PageLoad } from './$types';
 
 export const prerender = 'auto';

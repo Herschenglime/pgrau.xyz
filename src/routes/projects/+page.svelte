@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PageMarkdown, { metadata } from './projects.md';
-	import type { ContentMetadata } from '$lib/types';
-	import Timeline from '$lib/components/Timeline.svelte';
+	import type { ContentMetadata } from '#lib/types.ts';
+	import Timeline from '#lib/components/Timeline.svelte';
 	import type { PageData } from './$types';
 
 	const contentMetadata = metadata as ContentMetadata;
@@ -9,8 +9,8 @@
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head
-	><title>{contentMetadata.title}</title><meta
+<svelte:head>
+	<title>{contentMetadata.title}</title><meta
 		name="description"
 		content={contentMetadata.description}
 	/>
@@ -20,4 +20,4 @@
 	<PageMarkdown />
 </article>
 
-<Timeline pages={data.projectPages} basePath="/projects" />
+<Timeline pages={data.projectPages} basePath="projects" />

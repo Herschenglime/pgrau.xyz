@@ -2,3 +2,7 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+
+# mdsvex documents use PFM, where Prettier's markdown rewrites change meaning (*bold* -> _italic_)
+src/**/*.md
+src/**/*.svx
