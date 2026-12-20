@@ -1,4 +1,4 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
 
 export default {
 	theme: {
@@ -6,12 +6,12 @@ export default {
 			typography: {
 				DEFAULT: {
 					css: {
-						maxWidth: "100ch",
-					},
-				},
-			},
-		},
+						maxWidth: '100ch'
+					}
+				}
+			}
+		}
 	},
 
-	plugins: [],
+	plugins: []
 } satisfies Config;

@@ -17,7 +17,9 @@
 				<hr />
 			{/if}
 
-			<div class="timeline-start text-sm opacity-70 md:text-end">{item.dateText}</div>
+			<div class="timeline-start text-sm opacity-70 md:text-end">
+				{item.dateText}
+			</div>
 			<div class="timeline-middle">
 				<div class="h-2.5 w-2.5 rounded-full bg-base-content/40"></div>
 			</div>
@@ -29,12 +31,18 @@
 					<div class="card bg-base-200 shadow-sm hover:shadow-md">
 						{#if item.image}
 							<figure>
-								<img src={item.image} alt={item.title} class="h-full w-full object-cover" />
+								<img
+									src={item.image}
+									alt={item.title}
+									class="h-full w-full object-cover"
+								/>
 							</figure>
 						{/if}
 						<div class="card-body">
 							{#if item.context}
-								<div class="badge badge-outline badge-sm self-start">{item.context}</div>
+								<div class="badge badge-outline badge-sm self-start">
+									{item.context}
+								</div>
 							{/if}
 							<h2 class="card-title">{item.title}</h2>
 							<p>{item.description}</p>

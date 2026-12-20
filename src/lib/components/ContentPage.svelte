@@ -7,7 +7,6 @@
 	}
 
 	let { data }: Props = $props();
-
 </script>
 
 <svelte:head

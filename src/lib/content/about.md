@@ -2,8 +2,8 @@
 title: About Me
 description: How to get started using template-sveltekit-md-docs
 ---
-**template-sveltekit-md-docs** is designed to be a template for users to edit and adapt to their own use case.
 
+**template-sveltekit-md-docs** is designed to be a template for users to edit and adapt to their own use case.
 
 To get started clone the repo from github:
 
@@ -12,6 +12,7 @@ git clone https://github.com/magicalpuffin/template-sveltekit-md-docs.git
 ```
 
 Install all packages:
+
 - You can use a different directory and package package manager
 
 ```sh
@@ -26,6 +27,7 @@ pnpm run dev
 ```
 
 Build the SvelteKit site:
+
 - This template uses the cloudflare adapter to make this template self documenting
 
 ```sh

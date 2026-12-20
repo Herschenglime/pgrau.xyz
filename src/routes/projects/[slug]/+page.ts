@@ -1,11 +1,13 @@
-import type { ContentModules } from "$lib/types";
-import { loadContent, getEntries } from "$lib/utils";
-import type { EntryGenerator, PageLoad } from "./$types";
+import type { ContentModules } from '$lib/types';
+import { loadContent, getEntries } from '$lib/utils';
+import type { EntryGenerator, PageLoad } from './$types';
 
-export const prerender = "auto";
+export const prerender = 'auto';
 
-const contentDir = "/src/lib/content/projects/";
-const modules = import.meta.glob("/src/lib/content/projects/*.md") as ContentModules;
+const contentDir = '/src/lib/content/projects/';
+const modules = import.meta.glob(
+	'/src/lib/content/projects/*.md'
+) as ContentModules;
 
 export const load = (async ({ params }) => {
 	return loadContent(modules, contentDir, params.slug);

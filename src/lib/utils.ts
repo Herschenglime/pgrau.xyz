@@ -1,5 +1,5 @@
-import type { ContentModules, TimelinePage } from "$lib/types";
-import { error } from "@sveltejs/kit";
+import type { ContentModules, TimelinePage } from '$lib/types';
+import { error } from '@sveltejs/kit';
 
 /**
  * Converts a file path to a slug
@@ -7,7 +7,7 @@ import { error } from "@sveltejs/kit";
  * @param contentDir The content directory to remove from path
  */
 export function pathToSlug(path: string, contentDir: string): string {
-	return path.replace(contentDir, "").replace(".md", "");
+	return path.replace(contentDir, '').replace('.md', '');
 }
 
 /**
@@ -68,7 +68,7 @@ export function parseDateLoose(dateValue?: string): Date | null {
 		return direct;
 	}
 
-	const cleaned = dateValue.replace(/,/g, " ").replace(/\s+/g, " ").trim();
+	const cleaned = dateValue.replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
 	const cleanedDate = new Date(cleaned);
 	if (!Number.isNaN(cleanedDate.getTime())) {
 		return cleanedDate;
@@ -106,7 +106,10 @@ export function parseDateLoose(dateValue?: string): Date | null {
 	return null;
 }
 
-export async function getTimelinePages(modules: ContentModules, contentDir: string): Promise<TimelinePage[]> {
+export async function getTimelinePages(
+	modules: ContentModules,
+	contentDir: string
+): Promise<TimelinePage[]> {
 	const pages = await Promise.all(
 		Object.entries(modules).map(async ([path, moduleLoader]) => {
 			const slug = pathToSlug(path, contentDir);
@@ -120,8 +123,11 @@ export async function getTimelinePages(modules: ContentModules, contentDir: stri
 				context: metadata.context,
 				image: metadata.image,
 				dateText: parsedDate
-					? parsedDate.toLocaleDateString("en-US", { month: "long", year: "numeric" })
-					: metadata.date ?? "Unknown date",
+					? parsedDate.toLocaleDateString('en-US', {
+							month: 'long',
+							year: 'numeric'
+						})
+					: (metadata.date ?? 'Unknown date'),
 				timestamp: parsedDate?.getTime() ?? -Infinity
 			};
 		})
