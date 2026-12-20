@@ -3,11 +3,11 @@ import { error } from '@sveltejs/kit';
 
 /**
  * Converts a file path to a slug
- * @param path Full file path like "/src/lib/content/my-post.md"
+ * @param path Full file path like "/src/lib/content/my-post.svx"
  * @param contentDir The content directory to remove from path
  */
 export function pathToSlug(path: string, contentDir: string): string {
-	return path.replace(contentDir, '').replace('.md', '');
+	return path.replace(contentDir, '').replace('.svx', '');
 }
 
 /**
@@ -16,7 +16,7 @@ export function pathToSlug(path: string, contentDir: string): string {
  * @param contentDir The content directory to prepend
  */
 export function slugToPath(slug: string, contentDir: string): string {
-	return `${contentDir}${slug}.md`;
+	return `${contentDir}${slug}.svx`;
 }
 
 /**

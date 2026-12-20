@@ -28,7 +28,7 @@ const loadedLangs = new Set(highlighter.getLoadedLanguages());
 export default defineConfig({
 	plugins: [
 		mdsvex({
-			extensions: ['.svx', '.md'],
+			extensions: ['.svx'],
 			math: { renderer: 'katex' },
 			// Fences in a language not loaded above render as plain code.
 			highlight: (code, { lang, inline }) =>
@@ -37,8 +37,8 @@ export default defineConfig({
 					: highlighter.codeToHtml(code, { lang, theme }),
 			rewrite: (url, { type }) => {
 				if (type === 'link') {
-					// Repo-path links between content files: /src/lib/content/x/y.md -> /x/y
-					const match = url.match(/^\/src\/lib\/content\/(.+)\.md(#.*)?$/);
+					// Repo-path links between content files: /src/lib/content/x/y.svx -> /x/y
+					const match = url.match(/^\/src\/lib\/content\/(.+)\.svx(#.*)?$/);
 					if (match) return `/${match[1]}${match[2] ?? ''}`;
 				} else if (url.startsWith('/static/')) {
 					// Absolute /static/ images aren't optimized; serve them from the site root.
@@ -49,7 +49,7 @@ export default defineConfig({
 		enhancedImages(),
 		sveltekit({
 			preprocess: [vitePreprocess()],
-			extensions: ['.svelte', '.svx', '.md'],
+			extensions: ['.svelte', '.svx'],
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.

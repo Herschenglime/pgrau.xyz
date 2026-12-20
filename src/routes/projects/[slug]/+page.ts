@@ -6,7 +6,7 @@ export const prerender = 'auto';
 
 const contentDir = '/src/lib/content/projects/';
 const modules = import.meta.glob(
-	'/src/lib/content/projects/*.md'
+	'/src/lib/content/projects/*.svx'
 ) as ContentModules;
 
 export const load = (async ({ params }) => {

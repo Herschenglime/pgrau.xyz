@@ -1,5 +1,5 @@
 <script lang="ts">
-	import PageMarkdown, { metadata } from './projects.md';
+	import PageMarkdown, { metadata } from './projects.svx';
 	import type { ContentMetadata } from '#lib/types.ts';
 	import Timeline from '#lib/components/Timeline.svelte';
 	import type { PageData } from './$types';

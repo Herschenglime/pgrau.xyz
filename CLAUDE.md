@@ -27,21 +27,21 @@ SvelteKit 3 + Svelte 5 (runes) on Vite 8, TypeScript 6 (held below 7 until types
 
 SvelteKit 3 has no `svelte.config.js`: kit options, preprocessors and the mdsvex config all live in `vite.config.ts` (passed to `sveltekit({...})`). `tsconfig.json` extends `$app/tsconfig`. The lib alias is `#lib/...` (Node subpath imports in `package.json`), not `$lib`; TS imports include the `.ts` extension. `resolve()` from `$app/paths` takes pathnames without a leading slash (`resolve('projects/foo')`); a leading slash means a route ID. ESLint enforces `resolve()` on every internal `href`.
 
-Originally forked from `magicalpuffin/template-sveltekit-md-docs`; `src/lib/content/about.md` is still template text.
+Originally forked from `magicalpuffin/template-sveltekit-md-docs`; `src/lib/content/about.svx` is still template text.
 
 ## Content architecture
 
-All content is Markdown with YAML frontmatter, compiled to Svelte components by mdsvex. Frontmatter shape is `ContentMetadata` in `src/lib/types.ts` (`title`, `description`, optional `context`, `date`, `image`).
+All content is `.svx` (mdsvex) files with YAML frontmatter, compiled to Svelte components by mdsvex. Frontmatter shape is `ContentMetadata` in `src/lib/types.ts` (`title`, `description`, optional `context`, `date`, `image`).
 
 Collections are defined by **directory**, and each collection is wired up by hand in a route:
 
-| Content dir                     | Route                         | Index page                                                                   |
-| ------------------------------- | ----------------------------- | ---------------------------------------------------------------------------- |
-| `src/lib/content/*.md`          | `src/routes/[slug]/`          | none; slugs auto-added to the navbar via `+layout.ts`                        |
-| `src/lib/content/projects/*.md` | `src/routes/projects/[slug]/` | `routes/projects/+page.*` renders `projects.md` + `Timeline`                 |
-| `src/lib/content/posts/*.md`    | `src/routes/posts/[slug]/`    | `routes/posts/+page.svelte` renders `posts.md` only (dir does not exist yet) |
+| Content dir                      | Route                         | Index page                                                                    |
+| -------------------------------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| `src/lib/content/*.svx`          | `src/routes/[slug]/`          | none; slugs auto-added to the navbar via `+layout.ts`                         |
+| `src/lib/content/projects/*.svx` | `src/routes/projects/[slug]/` | `routes/projects/+page.*` renders `projects.svx` + `Timeline`                 |
+| `src/lib/content/posts/*.svx`    | `src/routes/posts/[slug]/`    | `routes/posts/+page.svelte` renders `posts.svx` only (dir does not exist yet) |
 
-Each `[slug]/+page.ts` does `import.meta.glob('<dir>/*.md')` and passes the modules + dir string to `loadContent` / `getEntries` in `src/lib/utils.ts`. The glob pattern and the `contentDir` string must match. Detail pages render through `ContentPage.svelte` (title, `<hr>`, `prose` article, KaTeX CSS from CDN). Index-page intro text lives in a sibling `.md` next to the `+page.svelte` (`home.md`, `projects.md`, `posts.md`).
+Each `[slug]/+page.ts` does `import.meta.glob('<dir>/*.svx')` and passes the modules + dir string to `loadContent` / `getEntries` in `src/lib/utils.ts`. The glob pattern and the `contentDir` string must match. Detail pages render through `ContentPage.svelte` (title, `<hr>`, `prose` article, KaTeX CSS). Index-page intro text lives in a sibling `.svx` next to the `+page.svelte` (`home.svx`, `projects.svx`, `posts.svx`).
 
 To add a new collection: create the content dir, copy a `[slug]` route pair with updated glob/contentDir, and add an index page. Navbar entries for collections are hardcoded in `NavBar.svelte` (`manualItems`).
 
@@ -56,15 +56,16 @@ mdsvex 1.x is a Vite plugin (listed before `sveltekit()`), with its own parser. 
 - `*strong*`, `_emphasis_` (not `**`/`*`).
 - Math: inline ``$`x`$``, display as a ` ```math ` fence. Plain `$` is literal. Rendered with KaTeX; CSS is imported from the `katex` package in `ContentPage.svelte`.
 - `npx @mdsvex/migrate --math <path>` converts CommonMark/GFM documents (e.g. from Obsidian) to PFM.
-- Prettier ignores `src/**/*.md` because its Markdown rewrites change PFM meaning.
+- `.svx` files are formatted by `@mdsvex/prettier-plugin`, which keeps PFM emphasis markers. Don't give them a `.md` extension: Prettier's built-in Markdown formatter would rewrite `*strong*` to `_emphasis_`.
+- In prose, `{` starts a Svelte expression and `<` a tag; escape as `\{` / `\<`.
 
 Config:
 
 - `highlight`: Shiki (`github-dark`) at build time. Only languages in `createHighlighter` are loaded; others render as plain code.
-- `rewrite`: links to `/src/lib/content/<path>.md` become `/<path>`, so files can cross-link by repo path. Images at `/static/...` are rewritten to `/...` and served unoptimized.
+- `rewrite`: links to `/src/lib/content/<path>.svx` become `/<path>`, so files can cross-link by repo path. Images at `/static/...` are rewritten to `/...` and served unoptimized.
 - Images with a relative path (`./img/x.jpg`, relative to the document) are imported and optimized via `@sveltejs/enhanced-img` (renders a `<picture>`); a missing file fails the build.
 
-`.md` files can import and use Svelte components. Image captions: an `_emphasis_` line directly after an image is styled as a centered caption (`src/lib/content-styles.css`).
+`.svx` files can import and use Svelte components. Image captions: an `_emphasis_` line directly after an image is styled as a centered caption (`src/lib/content-styles.css`).
 
 ## Code style
 

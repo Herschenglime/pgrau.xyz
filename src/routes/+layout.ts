@@ -5,7 +5,7 @@ import type { LayoutLoad } from './$types';
 export const prerender = 'auto';
 
 export const load = (async () => {
-	const modules = import.meta.glob('/src/lib/content/*.md') as ContentModules;
+	const modules = import.meta.glob('/src/lib/content/*.svx') as ContentModules;
 
 	let slugList = Object.keys(modules).map((path) => {
 		return { slug: pathToSlug(path, '/src/lib/content/') };

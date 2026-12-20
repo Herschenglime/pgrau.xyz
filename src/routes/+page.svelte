@@ -1,5 +1,5 @@
 <script lang="ts">
-	import HomeMarkdown, { metadata } from './home.md';
+	import HomeMarkdown, { metadata } from './home.svx';
 	import type { ContentMetadata } from '#lib/types.ts';
 	const homeMetadata = metadata as ContentMetadata;
 </script>
