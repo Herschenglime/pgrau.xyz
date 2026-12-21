@@ -23,7 +23,7 @@ There are no tests.
 
 ## Stack
 
-SvelteKit 3 + Svelte 5 (runes) on Vite 8, TypeScript 6 (held below 7 until typescript-eslint supports it), mdsvex 1.x for Markdown, Tailwind 4 (configured CSS-first in `src/app.css` via `@plugin` for `@tailwindcss/typography` and `daisyui`). There is no `tailwind.config.*`; configure Tailwind in CSS. Adapter is currently `adapter-auto`; `adapter-cloudflare` and `wrangler` are installed and the Cloudflare adapter is commented out in `vite.config.ts`.
+SvelteKit 3 + Svelte 5 (runes) on Vite 8, TypeScript 6 (held below 7 until typescript-eslint supports it), mdsvex 1.x for Markdown, Tailwind 4 (configured CSS-first in `src/app.css` via `@plugin` for `@tailwindcss/typography` and `daisyui`). There is no `tailwind.config.*`; configure Tailwind in CSS. Adapter is currently `adapter-auto`, which detects no platform here; the plan is `adapter-vercel` once the site is ready to deploy.
 
 SvelteKit 3 has no `svelte.config.js`: kit options, preprocessors and the mdsvex config all live in `vite.config.ts` (passed to `sveltekit({...})`). `tsconfig.json` extends `$app/tsconfig`. The lib alias is `#lib/...` (Node subpath imports in `package.json`), not `$lib`; TS imports include the `.ts` extension. `resolve()` from `$app/paths` takes pathnames without a leading slash (`resolve('projects/foo')`); a leading slash means a route ID. ESLint enforces `resolve()` on every internal `href`.
 
